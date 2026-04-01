@@ -105,7 +105,7 @@ namespace ns_runner
                 int status=0;
                 waitpid(pid,&status,0);
 
-                LOG(INFO)<<"运行完毕，info: "<<(status&0x7F)<<"\n";
+                //LOG(INFO)<<"运行完毕，info: "<<(status&0x7F)<<"\n";
 
                 return status&0x7F;
             }

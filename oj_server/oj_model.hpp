@@ -79,7 +79,7 @@ namespace ns_model
                 question_number_path += "/";
 
                 FileUtil::ReadFile(question_number_path + "desc.txt", &q.desc, true);
-                q.test_path = question_number_path+"test/";
+                q.test_path = question_number_path+"tests/";
 
                 //计算目录下有多少文件
                 int cnt = 0;
@@ -90,7 +90,7 @@ namespace ns_model
                     while ((entry = readdir(dir)) != nullptr)
                     {
                         std::string name = entry->d_name;
-                        if (name == "." || name == "..")
+                        if (name == "." || name == ".."||name.size() >= 4 && name.substr(name.size() - 4) == ".out")
                         {
                             continue;
                         }

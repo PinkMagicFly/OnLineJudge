@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,4 +12,431 @@
     <pre>{{desc}}</pre>
     <textarea name="code" id="" cols="30" rows="10">{{}}</textarea>
 </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{number}}.{{title}}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fb 0%, #e8eef8 100%);
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 16px 40px rgba(31, 41, 55, 0.10);
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 28px 28px 22px;
+            border-bottom: 1px solid #e5e7eb;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+            line-height: 1.25;
+            color: #111827;
+        }
+
+        .sub {
+            margin: 12px 0 0;
+            color: #6b7280;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            padding: 18px;
+        }
+
+        .section {
+            min-width: 0;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .section h2 {
+            margin: 0;
+            padding: 16px 18px;
+            font-size: 18px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f8fafc;
+            color: #111827;
+        }
+
+        .section-body {
+            padding: 18px;
+        }
+
+        pre.desc {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #243042;
+        }
+
+        .editor-wrap {
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #111827;
+            color: #cbd5e1;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .editor-toolbar .lang {
+            font-weight: 700;
+            color: #93c5fd;
+        }
+
+        #aceEditor {
+            width: 100%;
+            height: 420px;
+            font-size: 14px;
+        }
+
+        .input-box {
+            width: 100%;
+            min-height: 120px;
+            resize: vertical;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            color: #111827;
+            padding: 12px 14px;
+            outline: none;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 12px;
+            font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        .input-box:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+        }
+
+        .code-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .btn {
+            appearance: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .info-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .info {
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+        }
+
+        .info-label {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .info-value {
+            margin-top: 6px;
+            color: #111827;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .hint {
+            margin-top: 12px;
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .result-box {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            background: #f8fafc;
+            white-space: pre-wrap;
+            word-break: break-word;
+            min-height: 72px;
+            color: #111827;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        @media (max-width: 960px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            #aceEditor {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a class="back-link" href="/">返回首页</a>
+            <a class="back-link" href="/all_questions">返回题目列表</a>
+        </div>
+
+        <div class="card">
+            <div class="header">
+                <div class="meta">
+                    <span class="chip">编号：{{number}}</span>
+                    <span class="chip">难度：{{star}}</span>
+                    <span class="chip">时间限制：{{cpu_limit}} 秒</span>
+                    <span class="chip">空间限制：{{mem_limit}} KB</span>
+                </div>
+                <h1>{{number}}. {{title}}</h1>
+                <p class="sub">请阅读题目描述后，在右侧代码编辑区域中编写你的程序并提交。</p>
+            </div>
+
+            <div class="layout">
+                <section class="section">
+                    <h2>题目描述</h2>
+                    <div class="section-body">
+                        <pre class="desc">{{desc}}</pre>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>代码提交</h2>
+                    <div class="section-body">
+                        <div class="editor-wrap">
+                            <div class="editor-toolbar">
+                                <span class="lang">ACE Editor / C++</span>
+                                <span>Ctrl + Enter 提交</span>
+                            </div>
+                            <div id="aceEditor"></div>
+                        </div>
+
+                        <div style="margin-top: 12px;">
+                            <div style="font-size: 13px; color: #6b7280; margin-bottom: 8px;">测试输入</div>
+                            <textarea class="input-box" id="inputBox" placeholder="这里填写本次运行的输入内容，后端会传给编译运行服务。"></textarea>
+                        </div>
+
+                        <textarea class="hidden-code" name="code" id="code" style="display:none;"></textarea>
+
+                        <div class="code-actions">
+                            <button class="btn btn-primary" type="button" id="submitBtn">提交代码</button>
+                            <button class="btn btn-secondary" type="button" id="resetBtn">清空编辑器</button>
+                        </div>
+
+                        <div class="info-list" style="margin-top: 16px;">
+                            <div class="info">
+                                <div class="info-label">当前题目</div>
+                                <div class="info-value">{{number}}. {{title}}</div>
+                            </div>
+                            <div class="info">
+                                <div class="info-label">运行结果</div>
+                                <div class="result-box" id="resultBox">尚未提交</div>
+                            </div>
+                            <div class="info">
+                                <div class="info-label">提示</div>
+                                <div class="hint">提交按钮现在会把代码和输入通过 POST 发到 `/judge/{{number}}`，后端返回什么，这里就展示什么。</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.9/ace.js"></script>
+    <script>
+        const editor = ace.edit("aceEditor");
+        const hiddenCode = document.getElementById("code");
+        const submitBtn = document.getElementById("submitBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const inputBox = document.getElementById("inputBox");
+        const resultBox = document.getElementById("resultBox");
+
+        editor.setTheme("ace/theme/monokai");
+        editor.session.setMode("ace/mode/c_cpp");
+        editor.setOptions({
+            fontSize: "14px",
+            showPrintMargin: false,
+            enableBasicAutocompletion: true,
+            enableLiveAutocompletion: true,
+            enableSnippets: true,
+            wrap: true
+        });
+        editor.setValue("", -1);
+
+        function syncCode() {
+            hiddenCode.value = editor.getValue();
+        }
+
+        editor.session.on("change", syncCode);
+        syncCode();
+
+        function setResult(text) {
+            resultBox.textContent = text;
+        }
+
+        async function submitCode() {
+            syncCode();
+            submitBtn.disabled = true;
+            submitBtn.textContent = "提交中...";
+            setResult("正在提交，请稍候...");
+
+            try {
+                const resp = await fetch("/judge/{{number}}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json;charset=utf-8"
+                    },
+                    body: JSON.stringify({
+                        code: hiddenCode.value,
+                        input: inputBox.value
+                    })
+                });
+
+                const text = await resp.text();
+
+                try {
+                    const json = JSON.parse(text);
+                    setResult(JSON.stringify(json, null, 2));
+                } catch (e) {
+                    setResult(text || ("请求完成，HTTP 状态码: " + resp.status));
+                }
+            } catch (err) {
+                setResult("提交失败: " + err);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "提交代码";
+            }
+        }
+
+        resetBtn.addEventListener("click", () => {
+            editor.setValue("", -1);
+            syncCode();
+            inputBox.value = "";
+            setResult("已清空");
+            editor.focus();
+        });
+
+        submitBtn.addEventListener("click", submitCode);
+
+        editor.commands.addCommand({
+            name: "submitCode",
+            bindKey: { win: "Ctrl-Enter", mac: "Command-Enter" },
+            exec: submitCode
+        });
+    </script>
+</body>
 </html>
+

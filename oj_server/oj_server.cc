@@ -27,9 +27,12 @@ int main(){
         resp.set_content(html,"text/html;charset=utf-8");
     });
 
-    svr.Get(R"(/judge/(\d+))",[](const Request&req,Response&resp){
+    svr.Post(R"(/judge/(\d+))",[&ctrl](const Request&req,Response&resp){
         std::string number=req.matches[1];
-        resp.set_content("指定题目进行判题："+number,"text/plain;charset=utf-8");
+        std::string result_json;
+        ctrl.Judge(number,req.body,&result_json);
+        resp.set_content(result_json,"application/json;charset=utf-8");
+        //resp.set_content("指定题目进行判题："+number,"text/plain;charset=utf-8");
     });
 
     svr.set_base_dir("./wwwroot");

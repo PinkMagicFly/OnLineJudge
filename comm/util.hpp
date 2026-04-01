@@ -4,6 +4,7 @@
 #include<boost/algorithm/string.hpp>
 #include <string>
 #include <unistd.h>
+#include<vector>
 #include<atomic>
 #include<fstream>
 #include <sys/types.h>
