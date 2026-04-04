@@ -6,6 +6,7 @@
 #include <mutex>
 #include <assert.h>
 #include <fstream>
+#include<algorithm>
 
 #include "oj_model.hpp"
 #include "oj_view.hpp"
@@ -54,6 +55,15 @@ namespace ns_control
             }
             if (mtx)
                 mtx->unlock();
+        }
+        void ResetLoad()
+        {
+            if(mtx)
+            {
+                mtx->lock();
+                load=0;
+                mtx->unlock();
+            }
         }
         // 获取主机负载，没有太大的意义，只是为了统一接口
         uint64_t Load()
@@ -167,6 +177,7 @@ namespace ns_control
             {
                 if (*iter == id)
                 {
+                    machines[id].ResetLoad();//重启负载
                     // 顺序很重要，先删的话，迭代器就失效了
                     offline.push_back(*iter);
                     online.erase(iter);
@@ -176,9 +187,15 @@ namespace ns_control
             mtx.unlock();
         }
         // 上线主机
-        void OnlineMachine(int id)
+        void OnlineMachine()
         {
             // 统一上线
+            mtx.lock();
+            online.insert(online.end(),offline.begin(),offline.end());
+            offline.erase(offline.begin(),offline.end());
+            mtx.unlock();
+
+            LOG(INFO)<<"所有的主机又上线了 "<<"\n";
         }
         // 测试用，展示主机列表
         void ShowMachines()
@@ -216,6 +233,11 @@ namespace ns_control
         }
 
     public:
+        //手动主机上线
+        void RecoveryMachine()
+        {
+            _load_balance.OnlineMachine();
+        }
         // 根据题目数据构建网页
         // html::输出型参数
         bool AllQuestions(std::string *html)
@@ -225,6 +247,10 @@ namespace ns_control
             if (_model.GetAllQuestions(&out))
             {
                 // 获取题目信息成功，将所有的题目数据构建成网页
+                //将题目按编号排序后发出
+                sort(out.begin(),out.end(),[](const Question &a,const Question &b){
+                    return std::stoi(a.number)<std::stoi(b.number);
+                });
                 _view.AllExpandHtml(out, html);
             }
             else
@@ -268,7 +294,7 @@ namespace ns_control
                 {
                     break;
                 }
-                LOG(INFO) << " 选择主机成功， 主机id: " << id << "详情: " << m->ip << ":" << m->port << "\n";
+                LOG(INFO) << " 选择主机成功， 主机id: " << id << " 详情: " << m->ip << ":" << m->port <<" 当前负载："<<m->load<< "\n";
                 int flag = 0;
                 // 1.in_json进行反序列化，得到code，input
                 //  解析 JSON 字符串

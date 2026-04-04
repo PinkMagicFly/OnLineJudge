@@ -1,19 +1,3 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{number}}.{{title}}</title>
-</head>
-<body>
-    <h4>{{number}}.{{title}}.{{star}}</h4>
-    <h5>时间限制:{{cpu_limit}}秒</h5>
-    <h5>空间限制:{{mem_limit}}KB</h5>
-    <pre>{{desc}}</pre>
-    <textarea name="code" id="" cols="30" rows="10">{{}}</textarea>
-</body>
-</html> -->
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -30,12 +14,18 @@
             font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
             background: linear-gradient(135deg, #f5f7fb 0%, #e8eef8 100%);
             color: #1f2937;
+            height: 100vh;
+            overflow: hidden;
         }
 
         .container {
-            max-width: 1200px;
+            width: 100%;
+            max-width: none;
+            height: 100vh;
             margin: 0 auto;
-            padding: 36px 20px 56px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
         }
 
         .topbar {
@@ -44,7 +34,7 @@
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 18px;
+            margin-bottom: 8px;
         }
 
         .back-link {
@@ -59,12 +49,11 @@
             border: 1px solid rgba(148, 163, 184, 0.18);
             box-shadow: 0 16px 40px rgba(31, 41, 55, 0.10);
             overflow: hidden;
-        }
-
-        .header {
-            padding: 28px 28px 22px;
-            border-bottom: 1px solid #e5e7eb;
-            background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            height: 100%;
         }
 
         .meta {
@@ -87,44 +76,72 @@
 
         h1 {
             margin: 0;
-            font-size: 32px;
+            font-size: 30px;
             line-height: 1.25;
             color: #111827;
         }
 
         .sub {
-            margin: 12px 0 0;
+            margin: 10px 0 0;
             color: #6b7280;
             line-height: 1.8;
             font-size: 15px;
         }
 
-        .layout {
+        .split-layout {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
+            grid-template-rows: minmax(0, 1fr);
             gap: 18px;
             padding: 18px;
+            flex: 1;
+            min-height: 0;
+            align-items: stretch;
+            height: 100%;
         }
 
-        .section {
+        .pane {
             min-width: 0;
             background: #ffffff;
             border: 1px solid #e5e7eb;
             border-radius: 16px;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            height: 100%;
         }
 
-        .section h2 {
-            margin: 0;
-            padding: 16px 18px;
-            font-size: 18px;
+        .pane-header {
+            padding: 14px 18px;
             border-bottom: 1px solid #e5e7eb;
             background: #f8fafc;
             color: #111827;
         }
 
-        .section-body {
+        .pane-header-left {
+            padding: 18px 18px 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+        }
+
+        .pane-header-code {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .pane-header h1 {
+            margin: 0;
+            font-size: 30px;
+            line-height: 1.25;
+            color: #111827;
+        }
+
+        .pane-body {
             padding: 18px;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         pre.desc {
@@ -136,11 +153,36 @@
             color: #243042;
         }
 
+        .pane-right .pane-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .desc-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .pane-left pre.desc {
+            padding-right: 6px;
+        }
+
+        .pane-left .desc-scroll {
+            flex: 0 0 56%;
+        }
+
         .editor-wrap {
             border: 1px solid #d1d5db;
             border-radius: 14px;
             overflow: hidden;
             background: #0f172a;
+            flex: 1 1 auto;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
         }
 
         .editor-toolbar {
@@ -162,13 +204,14 @@
 
         #aceEditor {
             width: 100%;
-            height: 420px;
+            height: 100%;
+            min-height: 0;
             font-size: 14px;
         }
 
         .input-box {
             width: 100%;
-            min-height: 120px;
+            min-height: 58px;
             resize: vertical;
             border-radius: 12px;
             border: 1px solid #d1d5db;
@@ -191,7 +234,100 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-top: 14px;
+            margin-top: 2px;
+        }
+
+        .qa-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+
+        .qa-tabbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        .qa-tab {
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .qa-tab.active {
+            color: #111827;
+            background: #eff6ff;
+        }
+
+        .qa-panel {
+            display: none;
+            min-height: 0;
+            flex: 1 1 auto;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .qa-panel.active {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .case-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .case-tab {
+            border: none;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .case-tab.active {
+            background: #e5eefc;
+            color: #1d4ed8;
+        }
+
+        .case-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            background: #fafafa;
+            padding: 12px 14px;
+            min-height: 120px;
+        }
+
+        .case-label {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .case-content {
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #111827;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .case-empty .case-content {
+            min-height: 88px;
         }
 
         .btn {
@@ -227,11 +363,14 @@
 
         .info-list {
             display: grid;
-            gap: 12px;
+            gap: 10px;
+            padding-bottom: 0;
+            flex: 0 0 auto;
+            margin-top: 4px !important;
         }
 
         .info {
-            padding: 14px 16px;
+            padding: 12px 14px;
             border-radius: 14px;
             background: #f8fafc;
             border: 1px solid #e5e7eb;
@@ -257,25 +396,25 @@
         }
 
         .result-box {
-            margin-top: 12px;
-            padding: 14px 16px;
+            margin-top: 8px;
+            padding: 10px 12px;
             border-radius: 14px;
             border: 1px solid #e5e7eb;
             background: #f8fafc;
             white-space: pre-wrap;
             word-break: break-word;
-            min-height: 72px;
+            min-height: 48px;
             color: #111827;
             line-height: 1.7;
             font-size: 14px;
         }
 
         @media (max-width: 960px) {
-            .layout {
+            .split-layout {
                 grid-template-columns: 1fr;
             }
 
-            .header h1 {
+            .pane-header h1 {
                 font-size: 28px;
             }
 
@@ -293,28 +432,58 @@
         </div>
 
         <div class="card">
-            <div class="header">
-                <div class="meta">
-                    <span class="chip">编号：{{number}}</span>
-                    <span class="chip">难度：{{star}}</span>
-                    <span class="chip">时间限制：{{cpu_limit}} 秒</span>
-                    <span class="chip">空间限制：{{mem_limit}} KB</span>
-                </div>
-                <h1>{{number}}. {{title}}</h1>
-                <p class="sub">请阅读题目描述后，在右侧代码编辑区域中编写你的程序并提交。</p>
-            </div>
+            <div class="split-layout">
+                <section class="pane pane-left">
+                    <div class="pane-header pane-header-left">
+                        <div class="meta">
+                            <span class="chip">编号：{{number}}</span>
+                            <span class="chip">难度：{{star}}</span>
+                            <span class="chip">时间限制：{{cpu_limit}} 秒</span>
+                            <span class="chip">空间限制：{{mem_limit}} KB</span>
+                        </div>
+                        <h1>{{number}}. {{title}}</h1>
+                        <p class="sub">请阅读题目描述后，在右侧代码编辑区域中编写你的程序并提交。</p>
+                    </div>
+                    <div class="pane-body">
+                        <div class="desc-scroll">
+                            <pre class="desc">{{desc}}</pre>
+                        </div>
 
-            <div class="layout">
-                <section class="section">
-                    <h2>题目描述</h2>
-                    <div class="section-body">
-                        <pre class="desc">{{desc}}</pre>
+                        <div class="qa-tabs">
+                            <div class="qa-tabbar">
+                                <button class="qa-tab active" type="button" id="qaCaseTab">测试用例</button>
+                                <button class="qa-tab" type="button" id="qaResultTab">测试结果</button>
+                            </div>
+
+                            <div class="qa-panel active" id="qaCasePanel">
+                                <div class="case-tabs">
+                                    <button class="case-tab active" type="button" data-case="0">Case 1</button>
+                                    <button class="case-tab" type="button" data-case="1">Case 2</button>
+                                    <button class="case-tab" type="button" data-case="2">Case 3</button>
+                                </div>
+                                <div class="case-card case-empty">
+                                    <div class="case-label">测试用例</div>
+                                    <div class="case-content" id="caseContent"></div>
+                                </div>
+                            </div>
+
+                            <div class="qa-panel" id="qaResultPanel">
+                                <div class="info">
+                                    <div class="info-label">运行结果</div>
+                                    <div class="result-box" id="resultBox">尚未提交</div>
+                                </div>
+                                <div class="info">
+                                    <div class="info-label">提示</div>
+                                    <div class="hint">暂时不支持自测和多解题，仅支持后台已有测试样例比对</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                <section class="section">
-                    <h2>代码提交</h2>
-                    <div class="section-body">
+                <section class="pane pane-right">
+                    <div class="pane-header pane-header-code">代码提交</div>
+                    <div class="pane-body">
                         <div class="editor-wrap">
                             <div class="editor-toolbar">
                                 <span class="lang">ACE Editor / C++</span>
@@ -335,20 +504,6 @@
                             <button class="btn btn-secondary" type="button" id="resetBtn">清空编辑器</button>
                         </div>
 
-                        <div class="info-list" style="margin-top: 16px;">
-                            <div class="info">
-                                <div class="info-label">当前题目</div>
-                                <div class="info-value">{{number}}. {{title}}</div>
-                            </div>
-                            <div class="info">
-                                <div class="info-label">运行结果</div>
-                                <div class="result-box" id="resultBox">尚未提交</div>
-                            </div>
-                            <div class="info">
-                                <div class="info-label">提示</div>
-                                <div class="hint">提交按钮现在会把代码和输入通过 POST 发到 `/judge/{{number}}`，后端返回什么，这里就展示什么。</div>
-                            </div>
-                        </div>
                     </div>
                 </section>
             </div>
@@ -356,6 +511,7 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.9/ace.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.9/ext-language_tools.js"></script>
     <script>
         const editor = ace.edit("aceEditor");
         const hiddenCode = document.getElementById("code");
@@ -363,9 +519,32 @@
         const resetBtn = document.getElementById("resetBtn");
         const inputBox = document.getElementById("inputBox");
         const resultBox = document.getElementById("resultBox");
+        const qaCaseTab = document.getElementById("qaCaseTab");
+        const qaResultTab = document.getElementById("qaResultTab");
+        const qaCasePanel = document.getElementById("qaCasePanel");
+        const qaResultPanel = document.getElementById("qaResultPanel");
+        const caseContent = document.getElementById("caseContent");
+        const caseTabs = Array.from(document.querySelectorAll(".case-tab"));
+
+        function setCase(index) {
+            caseTabs.forEach((tab) => {
+                tab.classList.toggle("active", tab.dataset.case === String(index));
+            });
+            caseContent.textContent = "";
+        }
+
+        function setQaTab(which) {
+            const caseMode = which === "case";
+            qaCaseTab.classList.toggle("active", caseMode);
+            qaResultTab.classList.toggle("active", !caseMode);
+            qaCasePanel.classList.toggle("active", caseMode);
+            qaResultPanel.classList.toggle("active", !caseMode);
+        }
 
         editor.setTheme("ace/theme/monokai");
         editor.session.setMode("ace/mode/c_cpp");
+
+        ace.require("ace/ext/language_tools");
         editor.setOptions({
             fontSize: "14px",
             showPrintMargin: false,
@@ -375,6 +554,10 @@
             wrap: true
         });
         editor.setValue("", -1);
+        editor.resize(true);
+        window.addEventListener("resize", () => editor.resize(true));
+        setCase(0);
+        setQaTab("case");
 
         function syncCode() {
             hiddenCode.value = editor.getValue();
@@ -385,6 +568,28 @@
 
         function setResult(text) {
             resultBox.textContent = text;
+        }
+
+        function formatJudgeResult(json) {
+            const lines = [];
+            if (json && typeof json === "object") {
+                if ("status" in json) {
+                    lines.push("status: " + json.status);
+                }
+                if ("reason" in json) {
+                    lines.push("reason: " + json.reason);
+                }
+                if ("stdout" in json) {
+                    lines.push("stdout:");
+                    lines.push(json.stdout || "");
+                }
+                if ("stderr" in json) {
+                    lines.push("stderr:");
+                    lines.push(json.stderr || "");
+                }
+                return lines.join("\n");
+            }
+            return String(json);
         }
 
         async function submitCode() {
@@ -409,7 +614,7 @@
 
                 try {
                     const json = JSON.parse(text);
-                    setResult(JSON.stringify(json, null, 2));
+                    setResult(formatJudgeResult(json));
                 } catch (e) {
                     setResult(text || ("请求完成，HTTP 状态码: " + resp.status));
                 }
@@ -429,6 +634,13 @@
             editor.focus();
         });
 
+        qaCaseTab.addEventListener("click", () => setQaTab("case"));
+        qaResultTab.addEventListener("click", () => setQaTab("result"));
+        caseTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                setCase(Number(tab.dataset.case || 0));
+            });
+        });
         submitBtn.addEventListener("click", submitCode);
 
         editor.commands.addCommand({
@@ -439,4 +651,3 @@
     </script>
 </body>
 </html>
-
