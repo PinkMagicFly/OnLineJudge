@@ -8,7 +8,8 @@
 #include <fstream>
 #include<algorithm>
 
-#include "oj_model.hpp"
+// #include "oj_model_file.hpp"
+#include "oj_model_sql.hpp"
 #include "oj_view.hpp"
 
 #include <jsoncpp/json/json.h>
