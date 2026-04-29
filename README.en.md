@@ -1,36 +1,116 @@
-# 负载均衡式在线oj
+# Load-Balanced Online Judge (OnLineJudge)
 
-#### Description
-负载均衡式的在线oj
+A lightweight Online Judge system written in C++, using a **gateway + multiple compile-run workers** architecture.
 
-#### Software Architecture
-Software architecture description
+## Overview
 
-#### Installation
+This project demonstrates the core workflow of an online judge:
+- Show problem list and problem details.
+- Submit C++ code from a web page.
+- Let the OJ gateway select a compile server by load-balancing.
+- Return execution result (stdout, stderr, status, etc.).
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+It is suitable for learning:
+- Service decomposition and backend architecture.
+- Core implementation of online judge systems.
+- Practical C++ web backend development.
 
-#### Instructions
+## Architecture
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+The project has three main modules:
 
-#### Contribution
+1. **comm/**: shared utilities  
+   - Common helpers and logging wrappers.  
+   - HTTP dependency headers.
 
-1.  Fork the repository
-2.  Create Feat_xxx branch
-3.  Commit your code
-4.  Create Pull Request
+2. **compile_server/**: compile & run worker service  
+   - Accepts source code, compiles it, runs it, and returns result.  
+   - Multiple instances can be deployed as worker nodes.
 
+3. **oj_server/**: OJ gateway service  
+   - Provides problem list, problem details, and submit API.  
+   - Maintains worker list and dispatches by load balancing.  
+   - Aggregates and returns final response to frontend.
 
-#### Gitee Feature
+The whole system follows a Browser/Server pattern: browser requests `oj_server`, and `oj_server` serves frontend assets plus APIs while forwarding code execution requests to one `compile_server` node.
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## Project Structure
+
+```text
+.
+├── comm/                 # Common module (logging, utilities, HTTP header)
+├── compile_server/       # Compile & run worker service
+├── oj_server/            # OJ gateway + frontend pages + problem set
+├── LICENSE
+├── Makefile              # Root build entry
+├── README.md
+└── README.en.md
+```
+
+## Requirements
+
+Recommended environment: Linux
+- `g++` (C++11/14/17 depending on code requirements)
+- `make`
+- `mysql` (if DB-backed problem storage is enabled)
+
+> Problem data can come from files or MySQL, depending on your configuration/code path.
+
+## Build
+
+### Option 1: Build from repository root
+
+```bash
+make
+```
+
+### Option 2: Build each module separately
+
+```bash
+cd compile_server && make
+cd ../oj_server && make
+```
+
+## Run (Example Workflow)
+
+> Commands may vary based on generated targets in each Makefile.
+
+1. Start one or more `compile_server` instances (possibly on different ports).
+2. Start `oj_server`.
+3. Open the page exposed by `oj_server` in your browser.
+4. Submit code; `oj_server` dispatches to a worker node and returns the result.
+
+## Configuration
+
+- `oj_server/conf/service_machine.conf`: compile worker node list.
+- `oj_server/questions/`: problems and test cases.
+
+For multi-node deployment, append more worker entries to scale horizontally.
+
+## Implemented Features
+
+- Problem browsing and code submission.
+- Code compilation and execution.
+- Basic load balancing over worker list.
+- Integrated frontend + backend service flow.
+
+## Future Improvements
+
+- Better judging strategy (multi-test-point, resource limits, checker).
+- Stronger sandboxing (namespace/cgroup/seccomp).
+- Job queue and asynchronous judging.
+- Worker health check and dynamic removal.
+- User system, rank list, persistent submission history.
+
+## Contributing
+
+Contributions are welcome:
+
+1. Fork this repository.
+2. Create a feature branch.
+3. Commit your changes with clear descriptions.
+4. Open a Pull Request.
+
+## License
+
+Licensed under the terms described in the repository `LICENSE` file.
